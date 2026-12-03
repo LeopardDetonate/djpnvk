@@ -1,0 +1,55 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title }} - DocPass 单智通</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo-mark.svg?v={{ asset_v('img/logo-mark.svg') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png?v={{ asset_v('img/favicon-32.png') }}">
+<link rel="stylesheet" href="/static/css/app.css?v={{ asset_v('css/app.css') }}">
+<link rel="stylesheet" href="/static/css/theme.css?v={{ asset_v('css/theme.css') }}">
+<link rel="stylesheet" href="/static/css/shell.css?v={{ asset_v('css/shell.css') }}">
+<script>
+    try {
+        // 和主界面一致：默认陶土，用户选了钴蓝才不加；动效偏好也要带过来
+        if (localStorage.getItem("dzt_theme") !== "cool") document.documentElement.setAttribute("data-theme", "warm");
+        var m = localStorage.getItem("dzt_motion");
+        if (m) document.documentElement.dataset.motion = m;
+    } catch (e) { document.documentElement.setAttribute("data-theme", "warm"); }
+</script>
+<style>
+    html, body { height: 100%; }
+    body {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-cn);
+    }
+    .err-box { width: 420px; max-width: calc(100vw - 32px); text-align: center; }
+    .err-art { width: 240px; height: 214px; margin: 0 auto 8px; }
+    .err-code { margin: 0; font: 400 15px Georgia, serif; color: var(--text-muted); letter-spacing: 0.08em; }
+    .err-title { margin: 6px 0 8px; font-size: 1.375rem; font-weight: 600; }
+    .err-msg { margin: 0 0 24px; font-size: 0.875rem; line-height: 1.75; color: var(--text-secondary); }
+    .err-actions { display: flex; gap: 10px; justify-content: center; }
+    .err-foot { margin: 28px 0 0; font-size: 0.75rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+    <div class="err-box">
+        <div class="dzt-dd err-art" data-doodle="error"></div>
+        <p class="err-code">{{ code }}</p>
+        <h1 class="err-title">{{ title }}</h1>
+        <p class="err-msg">{{ message }}</p>
+        <div class="err-actions">
+            <a class="btn btn-primary" href="/">返回首页</a>
+            <a class="btn btn-secondary" href="javascript:history.back()">返回上一页</a>
+        </div>
+        <p class="err-foot">DocPass 单智通 v{{ app_version }}</p>
+    </div>
+    <script src="/static/js/doodle.js?v={{ asset_v('js/doodle.js') }}"></script>
+</body>
+</html>

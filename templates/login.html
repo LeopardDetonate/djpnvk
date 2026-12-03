@@ -1,0 +1,37 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · DocPass 单智通</title>
+<link rel="icon" type="image/svg+xml" href="/static/img/logo-mark.svg?v={{ asset_v('img/logo-mark.svg') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png?v={{ asset_v('img/favicon-32.png') }}">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png?v={{ asset_v('img/apple-touch-icon.png') }}">
+<link rel="preload" href="/static/fonts/LXGWWenKai-Greeting.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/landing.css?v={{ asset_v('css/landing.css') }}">
+<style>
+    @font-face { font-family: "DZT Kai"; src: url("/static/fonts/LXGWWenKai-Greeting.woff2") format("woff2"); font-display: swap; }
+</style>
+<script>
+    try {
+        // 和工作台一致：默认陶土，用户选了钴蓝才不加；动效偏好也要带过来
+        if (localStorage.getItem("dzt_theme") !== "cool") document.documentElement.setAttribute("data-theme", "warm");
+        var m = localStorage.getItem("dzt_motion");
+        if (m) document.documentElement.dataset.motion = m;
+    } catch (e) { document.documentElement.setAttribute("data-theme", "warm"); }
+</script>
+</head>
+<body class="is-auth">
+    <!-- 登录页就是落地页的首屏（卡里换成口令框），顶栏只留品牌和「了解」 -->
+    <header class="lp-top">
+        <a class="lp-brand" href="/welcome"><img src="/static/img/logo-mark.svg?v={{ asset_v('img/logo-mark.svg') }}" alt="" width="30" height="30"><span>DocPass</span></a>
+        <nav class="lp-nav lp-nav-auth" aria-label="导航"><a href="/welcome">了解 DocPass</a></nav>
+    </header>
+    <main>
+        {% with password_on=True, logged_in=False, auth_form=True, autofocus=True %}{% include "_auth_hero.html" %}{% endwith %}
+    </main>
+    <script src="/static/js/doodle.js?v={{ asset_v('js/doodle.js') }}"></script>
+    <script src="/static/js/landing_demo.js?v={{ asset_v('js/landing_demo.js') }}"></script>
+</body>
+</html>

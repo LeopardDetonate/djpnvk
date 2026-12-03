@@ -1,0 +1,8 @@
+flask>=2.2
+requests>=2.31
+python-dotenv>=1.0
+reportlab>=4.0
+openpyxl>=3.1
+PyMuPDF>=1.23
+# 本机文字识别（图片、扫描版 PDF），模型文件随包安装
+rapidocr_onnxruntime>=1.3

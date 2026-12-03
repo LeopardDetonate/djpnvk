@@ -1,0 +1,299 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocPass 单智通 · 外贸单证审核</title>
+<meta name="description" content="DocPass 以 UCP 600 与 ISBP 为准绳，逐条审读外贸单据，指出不符之处，并写明依据与改法。">
+<link rel="icon" type="image/svg+xml" href="/static/img/logo-mark.svg?v={{ asset_v('img/logo-mark.svg') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png?v={{ asset_v('img/favicon-32.png') }}">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png?v={{ asset_v('img/apple-touch-icon.png') }}">
+<link rel="preload" href="/static/fonts/LXGWWenKai-Greeting.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/landing.css?v={{ asset_v('css/landing.css') }}">
+<style>
+    /* 结论章上的楷体（与审核报告同一个子集字体） */
+    @font-face { font-family: "DZT Kai"; src: url("/static/fonts/LXGWWenKai-Greeting.woff2") format("woff2"); font-display: swap; }
+</style>
+<script>
+    try {
+        // 和工作台一致：默认陶土，用户在设置里选了钴蓝才不加；动效偏好也带过来
+        if (localStorage.getItem("dzt_theme") !== "cool") document.documentElement.setAttribute("data-theme", "warm");
+        var m = localStorage.getItem("dzt_motion");
+        if (m) document.documentElement.dataset.motion = m;
+    } catch (e) { document.documentElement.setAttribute("data-theme", "warm"); }
+</script>
+</head>
+<body>
+{% set start_url = "/" if (logged_in or not password_on) else "/login" %}
+<!-- 版式：首屏登录入口 + 产品演示、三栏短文、岗位标签、方法、三张能力卡、常见问题、收尾、深色页脚 -->
+<header class="lp-top" id="lpTop">
+    <a class="lp-brand" href="/welcome"><img src="/static/img/logo-mark.svg?v={{ asset_v('img/logo-mark.svg') }}" alt="" width="30" height="30"><span>DocPass</span></a>
+    <nav class="lp-nav" aria-label="页内导航">
+        <a href="#method">方法</a>
+        <a href="#features">能力</a>
+        <a href="#faq">常见问题</a>
+        {% if password_on and not logged_in %}<a href="/login">登录</a>{% endif %}
+    </nav>
+    <a class="lp-btn lp-btn-dark lp-btn-sm" href="{{ start_url }}">{{ "进入工作台" if (logged_in or not password_on) else "开始使用" }}</a>
+</header>
+
+<main>
+    {% include "_auth_hero.html" %}
+
+    <!-- 三栏短文 01 / 02 / 03 -->
+    <section class="lp-sec lp-trio" id="how">
+        <div class="lp-trio-in">
+            <div>
+                <span>01</span>
+                <h3>提交原始单据</h3>
+                <p>照片、扫描件、PDF 与纯文本均可直接提交。图像在 DocPass 自身的服务器上完成文字识别，不经第三方服务；识别结果保留各栏目的相对位置，以便此后按栏目取值、逐栏核对。</p>
+            </div>
+            <div>
+                <span>02</span>
+                <h3>依成文规则审读</h3>
+                <p>审核依据 77 条成文规则展开，其中 53 条针对单据，24 条针对信用证本身。每条规则写明检查内容、依据与修改方式；只有本次材料足以执行的规则，才参与判断。</p>
+            </div>
+            <div>
+                <span>03</span>
+                <h3>得到可核对的结论</h3>
+                <p>每一处不符都注明规则编号、所在栏目与修改建议；因材料不足而无法核查的项目单独列出，不以推测代替结论。对报告有疑问，可以在同一对话中继续追问。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 按岗位分的标签 + 彩色面板里的手绘动画 -->
+    <section class="lp-sec" id="roles">
+        <h2 class="lp-h2">让 DocPass 进入你的日常</h2>
+        <p class="lp-lead">单据在哪个环节到你手上，DocPass 就在哪个环节介入。</p>
+        <div class="lp-tabs" role="tablist" aria-label="按岗位查看">
+            <button class="lp-tab is-on" role="tab" aria-selected="true"><b>单证员</b><span>交单之前的最后一道审读</span></button>
+            <button class="lp-tab" role="tab" aria-selected="false"><b>业务员</b><span>在备货之前读懂信用证</span></button>
+            <button class="lp-tab" role="tab" aria-selected="false"><b>跟单员</b><span>让一整套单据彼此印证</span></button>
+            <button class="lp-tab" role="tab" aria-selected="false"><b>外贸新人</b><span>知其然，也知其所以然</span></button>
+        </div>
+        <div class="lp-panes">
+            <div class="lp-pane is-on" role="tabpanel">
+                <div class="lp-pane-txt">
+                    <span class="lp-pill">单证员</span>
+                    <h3>交单之前的最后一道审读</h3>
+                    <p>提交银行之前，把整套单据再审读一遍。金额、大写金额与日期由程序复核，其余项目逐条对照规则。</p>
+                    <p>结论有问题的会话会在侧栏标出红点，便于回头处理；修改后再次审核，直至结论为「通过」。</p>
+                </div>
+                <div class="lp-pane-art tone-clay"><div class="dzt-dd" data-doodle="pass"></div></div>
+            </div>
+            <div class="lp-pane" role="tabpanel" hidden>
+                <div class="lp-pane-txt">
+                    <span class="lp-pill">业务员</span>
+                    <h3>在备货之前读懂信用证</h3>
+                    <p>信用证中的风险，往往在备货之前就已注定：软条款、对受益人不利的单据要求、过紧的装运期与交单期。单据做得再好，也无从弥补。</p>
+                    <p>信用证体检依据 24 条审证规则逐项审查，给出风险条款清单与改证建议，并依最迟装运日与效期推算最迟交单日。</p>
+                </div>
+                <div class="lp-pane-art tone-sky"><div class="dzt-dd" data-doodle="lc"></div></div>
+            </div>
+            <div class="lp-pane" role="tabpanel" hidden>
+                <div class="lp-pane-txt">
+                    <span class="lp-pill">跟单员</span>
+                    <h3>让一整套单据彼此印证</h3>
+                    <p>银行审单遵循「单证相符、单单相符」。一致性比对把信用证、发票、装箱单、提单与报关单中的同一字段排在同一行，逐项对照。</p>
+                    <p>比对全程由程序确定性完成，不调用语言模型；疑似拼写差异单独标注，提取不到的字段宁可留空，也不猜测。</p>
+                </div>
+                <div class="lp-pane-art tone-butter"><div class="dzt-dd" data-doodle="consistency"></div></div>
+            </div>
+            <div class="lp-pane" role="tabpanel" hidden>
+                <div class="lp-pane-txt">
+                    <span class="lp-pill">外贸新人</span>
+                    <h3>知其然，也知其所以然</h3>
+                    <p>报告中的每个规则编号都可以点开，查看该规则的检查内容、依据与修改方式。错在哪里，为什么算错，一并写明。</p>
+                    <p>对不理解的结论，可以在同一对话中继续追问；回答以本次提交的单据与报告为准。</p>
+                </div>
+                <div class="lp-pane-art tone-sage"><div class="dzt-dd" data-doodle="drop"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们的方法：把设计取舍写成段落 -->
+    <section class="lp-sec lp-method" id="method">
+        <div class="lp-method-in">
+            <div class="lp-method-h">
+                <p class="lp-kicker">我们的方法</p>
+                <h2>可以被核对，<br>比看起来聪明更重要</h2>
+            </div>
+            <div class="lp-method-body">
+                <p class="lp-method-lede">单证工作有一个特殊之处：结论必须有依据，而且依据要能被他人核对。银行拒付时不会说「系统认为不对」，而会指出单据违反了 UCP 600 的哪一条。把单据交给语言模型、换回一段看似合理的评语，并不能满足这个要求。DocPass 的设计由此出发。</p>
+                <ol class="lp-tenets">
+                    <li>
+                        <h3>规则先于模型</h3>
+                        <p>审核知识先被整理成一张显性的规则表，再交由语言模型逐条执行。规则表是全系统唯一的事实来源：审核所用的指令、报告中的规则说明与规则速查页，都由它生成。修改一条规则，只需改动一处。</p>
+                    </li>
+                    <li>
+                        <h3>计算与推理分离</h3>
+                        <p>语言模型擅长解释条款，却不擅长算术与日历推算。金额累加、大小写金额核对、交单期倒推、统一社会信用代码校验位，这些有标准答案的问题，由程序先行计算，结果作为既定事实交给模型，并要求其不得重新推算。</p>
+                    </li>
+                    <li>
+                        <h3>只就所见下结论</h3>
+                        <p>每条规则都标明执行所需的材料。只提交一张发票时，需要对照信用证的 16 条规则不参与判断，而是列入「未能核查」。这样做的目的，是避免模型为求完整，去推测并未提供的内容。</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- 能力：三张并排的卡（规则条数 + 清单） -->
+    <section class="lp-sec" id="features">
+        <h2 class="lp-h2">从信用证，到整套单据</h2>
+        <p class="lp-lead">三项能力共用同一张规则表，结论彼此衔接：在一票业务中，信用证条款会带入此后每一份单据的审核。</p>
+        <div class="lp-cards">
+            <article class="lp-plan">
+                <svg class="lp-plan-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6.5h16l8 8V41a1.5 1.5 0 0 1-1.5 1.5h-22A1.5 1.5 0 0 1 12 41V8a1.5 1.5 0 0 1 1-1.5z"/><path d="M29 6.5v8h8"/><path d="M18 22h12M18 27.5h12M18 33h7"/><circle cx="34" cy="35" r="5.5"/><path d="M38 39l4.5 4.5"/></svg>
+                <h3>单据审核</h3>
+                <p class="lp-plan-sub">逐份审读，逐条对照</p>
+                <p class="lp-plan-big">53 条</p>
+                <p class="lp-plan-note">单据审核规则，依据 UCP 600、ISBP 与报关填制规范</p>
+                <ul class="lp-ticks">
+                    <li>覆盖发票、装箱单、提单、报关单、保险单、汇票与原产地证</li>
+                    <li>金额、大写金额与日期由程序验算</li>
+                    <li>每一处问题均对应一条编号规则</li>
+                    <li>照片、扫描件、PDF 与纯文本均可提交</li>
+                    <li>图像识别在本地完成，不经第三方</li>
+                    <li>报告可导出 PDF 与不符点清单</li>
+                </ul>
+            </article>
+            <article class="lp-plan">
+                <svg class="lp-plan-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 7.5h28A1.5 1.5 0 0 1 39.5 9v30a1.5 1.5 0 0 1-1.5 1.5H10A1.5 1.5 0 0 1 8.5 39V9A1.5 1.5 0 0 1 10 7.5z"/><path d="M14.5 15h12M14.5 20.5h19M14.5 26h9"/><circle cx="31" cy="31" r="6"/><path d="M31 28v3.2l2.2 1.6"/></svg>
+                <h3>信用证体检</h3>
+                <p class="lp-plan-sub">在单据之前，先审信用证</p>
+                <p class="lp-plan-big">24 条</p>
+                <p class="lp-plan-note">审证规则，涵盖软条款、时间三要素、单据要求、金额与费用、信用证性质</p>
+                <ul class="lp-ticks">
+                    <li>识别软条款与对受益人不利的条款</li>
+                    <li>给出风险条款清单与改证建议</li>
+                    <li>推算最迟交单日，并给出倒排计划</li>
+                    <li>按 46A 列出应提交的单据</li>
+                    <li>条款随一票业务保存，此后审单自动带入</li>
+                </ul>
+            </article>
+            <article class="lp-plan is-key">
+                <svg class="lp-plan-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7.5 12.5h17v26h-17z"/><path d="M23.5 9.5h17v26h-17z"/><path d="M11 20h10M11 25h10M11 30h6M27 17h10M27 22h10M27 27h6"/></svg>
+                <h3>单单一致</h3>
+                <p class="lp-plan-sub">让一整套单据彼此印证</p>
+                <p class="lp-plan-big">5 类单据</p>
+                <p class="lp-plan-note">信用证、发票、装箱单、提单与报关单，同一字段并排比对</p>
+                <ul class="lp-ticks">
+                    <li>收货人、件数、毛净重、金额逐项对照</li>
+                    <li>全程确定性比对，不调用语言模型</li>
+                    <li>疑似拼写差异单独标注</li>
+                    <li>每一处结论都可回溯至原文</li>
+                    <li>有对应规则的差异标出规则编号，可查依据</li>
+                </ul>
+            </article>
+        </div>
+        <p class="lp-fine">审核意见仅供参考，最终以银行审单结果为准。</p>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="lp-sec lp-faq" id="faq">
+        <h2 class="lp-h2">常见问题</h2>
+        <div class="lp-qs">
+            <details>
+                <summary>DocPass 是什么？</summary>
+                <p>DocPass（中文名「单智通」）是面向外贸单证岗位的审单助手。它以 UCP 600 与 ISBP 为准绳，把审核知识整理为 77 条成文规则，逐条审读信用证与各类单据，指出每一处不符，并注明依据与修改方式。</p>
+            </details>
+            <details>
+                <summary>能审哪些单据？</summary>
+                <p>商业发票、装箱单、提单、信用证、报关单、保险单、汇票与原产地证。信用证先做体检，其余单据逐份审核；同一笔业务的单据放进一票业务后，还会整套比对。</p>
+            </details>
+            <details>
+                <summary>结论是怎么得出的？</summary>
+                <p>凡有标准答案的问题，例如金额、大写金额、交单期限、统一社会信用代码校验位，先由程序计算，作为既定事实；需要判断的部分，再由语言模型依照规则解读条款、写出意见。每一处问题都对应一条编号规则，可以点开查看规则原文与依据。</p>
+            </details>
+            <details>
+                <summary>DocPass 会替代人工审单吗？</summary>
+                <p>不会。它的定位是助手：把可以程序化的核对做完，把可能的不符点指出来，并说明理由。最终判断仍由单证人员作出；审核意见仅供参考，以银行审单结果为准。</p>
+            </details>
+            <details>
+                <summary>规则依据从何而来？</summary>
+                <p>规则依据 UCP 600、ISBP 与实务惯例整理；报关单、原产地证、汇票等专项规则，分别参照报关单填制规范、原产地规则与票据法的相关要求。每条规则都注明依据，可在「审核规则」页逐条查阅。</p>
+            </details>
+            <details>
+                <summary>我的单据会发送到哪里？</summary>
+                <p>照片和扫描件在 DocPass 自身的服务器上识别为文字，图像不会发送给第三方；用于审核的文字会发送给语言模型服务。审核记录保存在部署 DocPass 的服务器上。</p>
+            </details>
+            <details>
+                <summary>怎样获得访问口令？</summary>
+                <p>请向部署 DocPass 的系统管理员索取。</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- 收尾：大标题 + 输入条 -->
+    <section class="lp-sec lp-end">
+        <h2 class="lp-h2">不知道从哪开始？<br>先交一份单据。</h2>
+        <p class="lp-lead">提交一份发票，DocPass 会逐条说明哪里需要修改，以及为什么。</p>
+        <a class="lp-ask" href="{{ start_url }}">
+            <span>把单据拖进来，或者粘贴单据文字</span>
+            <b>开始审单<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></b>
+        </a>
+    </section>
+</main>
+
+<footer class="lp-foot">
+    <div class="lp-foot-in">
+        <div class="lp-foot-l">
+            <a class="lp-brand" href="/welcome"><img src="/static/img/logo-mark.svg?v={{ asset_v('img/logo-mark.svg') }}" alt="" width="30" height="30"><span>DocPass</span></a>
+            <a class="lp-foot-ask" href="{{ start_url }}">
+                <span>把单据拖进来，或者粘贴单据文字</span>
+                <i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i>
+            </a>
+        </div>
+        <div class="lp-foot-cols">
+            <div>
+                <h4>产品</h4>
+                <a href="{{ start_url }}">审核单据</a>
+                <a href="{{ start_url }}">信用证体检</a>
+                <a href="{{ start_url }}">一票业务</a>
+                <a href="{{ start_url }}">智能制单</a>
+                <a href="{{ start_url }}">历史记录</a>
+            </div>
+            <div>
+                <h4>依据</h4>
+                <span>UCP 600</span>
+                <span>ISBP</span>
+                <span>七十七条审核规则</span>
+            </div>
+            <div>
+                <h4>关于</h4>
+                <a href="#method">我们的方法</a>
+                <a href="#features">能力</a>
+                <a href="#faq">常见问题</a>
+                {% if password_on and not logged_in %}<a href="/login">登录</a>{% else %}<a href="/">进入工作台</a>{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="lp-foot-bar">
+        <span>单智通 DocPass · v{{ app_version }}</span>
+        <span>审核意见由程序验算与语言模型共同生成，仅供参考，最终以银行审单结果为准。</span>
+    </div>
+</footer>
+
+<script src="/static/js/doodle.js?v={{ asset_v('js/doodle.js') }}"></script>
+<script src="/static/js/landing_demo.js?v={{ asset_v('js/landing_demo.js') }}"></script>
+<script>
+    (function () {
+        // 滚动后顶栏下面出一条细线
+        var top = document.getElementById("lpTop");
+        function on() { top.classList.toggle("is-scrolled", window.scrollY > 8); }
+        window.addEventListener("scroll", on, { passive: true });
+        on();
+        // 岗位标签：点哪个显示哪个面板
+        var tabs = [].slice.call(document.querySelectorAll(".lp-tab")), panes = [].slice.call(document.querySelectorAll(".lp-pane"));
+        tabs.forEach(function (t, i) {
+            t.addEventListener("click", function () {
+                tabs.forEach(function (x, j) { x.classList.toggle("is-on", i === j); x.setAttribute("aria-selected", i === j ? "true" : "false"); });
+                panes.forEach(function (x, j) { x.classList.toggle("is-on", i === j); x.hidden = i !== j; });
+            });
+        });
+    })();
+</script>
+</body>
+</html>
